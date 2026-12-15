@@ -71,34 +71,57 @@ public class Persona implements Serializable{
 	//Eliana
 	
 	public static List<Persona> Listar(){
-//		if (personas == null || personas.isEmpty()) {
-//			personas = new ArrayList<>();
-//			personas.add(new Persona(1, "1234567890", "Juan", "Perez"));
-//			personas.add(new Persona(2, "0987654321", "Maria", "Gonzalez"));
-//			personas.add(new Persona(3, "1122334455", "Pedro", "Ramirez"));
-//		}
-		return new ArrayList<>();
+		List<Persona> personas = new ArrayList<>();
+		String sql = "SELECT id, cedula, nombre, apellido FROM persona";
+
+		try (Connection con = Conexion.getConexion();
+				PreparedStatement ps = con.prepareStatement(sql);
+				ResultSet rs = ps.executeQuery()) {
+
+			while (rs.next()) {
+				personas.add(new Persona(rs.getInt("id"), rs.getString("cedula"),
+						rs.getString("nombre"), rs.getString("apellido")));
+			}
+		} catch (SQLException e) {
+			System.out.println("Error al listar personas: " + e.getMessage());
+			return new ArrayList<>();
+		}
+		return personas;
 	}
 	
 	public static Persona getById(Integer id) {
-//		for (Persona persona : Listar()) {
-//			if (persona.getId() == id) {
-//				return persona;
-//			}
-//		}
-//		
+		String sql = "SELECT id, cedula, nombre, apellido FROM persona WHERE id = ?";
+
+		try (Connection con = Conexion.getConexion();
+				PreparedStatement ps = con.prepareStatement(sql)) {
+
+			ps.setInt(1, id);
+			try (ResultSet rs = ps.executeQuery()) {
+				if (rs.next()) {
+					return new Persona(rs.getInt("id"), rs.getString("cedula"),
+							rs.getString("nombre"), rs.getString("apellido"));
+				}
+			}
+		} catch (SQLException e) {
+			System.out.println("Error al obtener persona: " + e.getMessage());
+		}
 		return null;
 	}
 	
 	public static void update(Persona persona) {
-//		 for (int i = 0; i < Listar().size(); i++) {
-//			 Persona actual = Listar().get(i);
-//			 
-//			 if(actual.getId() == persona.getId()) {
-//				 Listar().set(i, persona);
-//				 break;
-//			 }
-//		 }
+		String sql = "UPDATE persona SET cedula = ?, nombre = ?, apellido = ? WHERE id = ?";
+
+		try (Connection con = Conexion.getConexion();
+				PreparedStatement ps = con.prepareStatement(sql)) {
+
+			ps.setString(1, persona.getCedula());
+			ps.setString(2, persona.getNombre());
+			ps.setString(3, persona.getApellido());
+			ps.setInt(4, persona.getId());
+			ps.executeUpdate();
+		} catch (SQLException e) {
+			System.out.println("Error al actualizar persona: " + e.getMessage());
+		}
 	}
 	
 	//Lenin
