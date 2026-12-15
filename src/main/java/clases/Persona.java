@@ -100,22 +100,39 @@ public class Persona implements Serializable{
 //			 }
 //		 }
 	}
-	
-	//Lenin
-	
-	
+
 	public static void crear(Persona persona) {
-		
+
+	    String sql = "INSERT INTO persona (cedula, nombre, apellido) VALUES (?, ?, ?)";
+
+	    try (Connection conexion = Conexion.getConexion();
+	         PreparedStatement ps = conexion.prepareStatement(sql)) {
+
+	        ps.setString(1, persona.getCedula());
+	        ps.setString(2, persona.getNombre());
+	        ps.setString(3, persona.getApellido());
+
+	        ps.executeUpdate();
+
+	    } catch (SQLException e) {
+	        System.err.println("Error al crear persona: " + e.getMessage());
+	    }
 	}
-	
+
 	public static void eliminar(Integer id) {
-//		for (Persona persona : Listar()) {
-//			if (persona.getId() == id) {
-//				personas.remove(persona);
-//				break;
-//			}
-//		}
+
+	    String sql = "DELETE FROM persona WHERE id = ?";
+
+	    try (Connection conexion = Conexion.getConexion();
+	         PreparedStatement ps = conexion.prepareStatement(sql)) {
+
+	        ps.setInt(1, id);
+
+	        ps.executeUpdate();
+
+	    } catch (SQLException e) {
+	        System.err.println("Error al eliminar persona: " + e.getMessage());
+	    }
 	}
-	
 	
 }
