@@ -18,15 +18,24 @@ public class EliminarPersona extends HttpServlet {
 
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		//1. Obtengo parámetros si me los envían
-		Integer id = Integer.parseInt(request.getParameter("id"));
 		
+		String idParam = request.getParameter("id");
+		
+			
 		//2. Hablo con el modelo para obtener los datos, si los necesito
-		Persona.eliminar(id);
-		
+		if (idParam != null && !idParam.trim().isEmpty()) {
+		    try {
+		        Integer id = Integer.parseInt(idParam.trim());
+		        Persona.eliminar(id);
+		    } catch (NumberFormatException e) {
+		        // ID inválido: no se elimina nada
+		    }
+		}
+			
 		//3. Envío los datos a la vista (no se necesita que este servlet haga algo, porque la lista ha se actualiza con el otro servlet)
 		response.sendRedirect("listar");
 	}
-
+			
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		// TODO Auto-generated method stub
 		doGet(request, response);

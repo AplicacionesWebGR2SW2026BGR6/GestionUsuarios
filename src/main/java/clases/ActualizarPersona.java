@@ -18,32 +18,63 @@ public class ActualizarPersona extends HttpServlet {
     }
 
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		//1. Obtengo parámetros si me los envían
-		Integer id = Integer.parseInt(request.getParameter("id"));
+		// 1. Obtengo parámetros si me los envían
+		String idParam = request.getParameter("id");
+		if (idParam == null || idParam.trim().isEmpty()) {
+		    response.sendRedirect("listar");
+		    return;
+		}
+
+		Integer id;
+		try {
+		    id = Integer.parseInt(idParam.trim());
+		} catch (NumberFormatException e) {
+		    response.sendRedirect("listar");
+		    return;
+		}
 		
-		//2. Hablo con el modelo para obtener los datos, si los necesito
-			
+		// 2. Hablo con el modelo para obtener los datos
 		Persona enviada = Persona.getById(id);
-		
-		//3. Envío los datos a la vista (no se necesita que este servlet haga algo, porque la lista ha se actualiza con el otro servlet)
-		
+		if (enviada == null) {
+		    response.sendRedirect("listar");
+		    return;
+		}
+
+		// 3. Envío los datos a la vista
 		request.setAttribute("persona", enviada);
 		request.getRequestDispatcher("actualizar.jsp").forward(request, response);
 		
 	}
 
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		//1. Obtengo parámetros si me los envían
-		Integer id = Integer.parseInt(request.getParameter("id"));
+		// 1. Obtengo parámetros si me los envían
+		request.setCharacterEncoding("UTF-8");
+		String idParam = request.getParameter("id");
 		String cedula = request.getParameter("cedula");
 		String nombre = request.getParameter("nombre");
 		String apellido = request.getParameter("apellido");
-		
-		//2. Hablo con el modelo para obtener los datos, si los necesito
-		Persona personaPorActualizar = new Persona(id, cedula, nombre, apellido);
+
+		if (idParam == null || idParam.trim().isEmpty()
+		        || cedula == null || cedula.trim().isEmpty()
+		        || nombre == null || nombre.trim().isEmpty()
+		        || apellido == null || apellido.trim().isEmpty()) {
+		    response.sendRedirect("listar");
+		    return;
+		}
+
+		Integer id;
+		try {
+		    id = Integer.parseInt(idParam.trim());
+		} catch (NumberFormatException e) {
+		    response.sendRedirect("listar");
+		    return;
+		}
+
+		// 2. Hablo con el modelo para actualizar
+		Persona personaPorActualizar = new Persona(id, cedula.trim(), nombre.trim(), apellido.trim());
 		Persona.update(personaPorActualizar);
-		
-		//3. Envío los datos a la vista (no se necesita que este servlet haga algo, porque la lista ha se actualiza con el otro servlet)
+
+		// 3. Redirijo a la lista
 		response.sendRedirect("listar");
 	}
 

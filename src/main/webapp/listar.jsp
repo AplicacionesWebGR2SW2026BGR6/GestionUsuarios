@@ -1,41 +1,49 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
-    <%@ taglib prefix="c" uri="jakarta.tags.core"%>
+<%@ taglib prefix="c" uri="jakarta.tags.core"%>
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
 <meta charset="UTF-8">
-<title>Gestión de usuarios</title>
+<title>Gestión de usuarios - Listar</title>
+<link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
-<h1>Gestión de usuarios - Listar</h1>
+	<header>
+		<h1>Gestión de usuarios - Listar</h1>
+	</header>
 
-<a href="">Nueva persona</a>
+	<main>
+		<div class="acciones-barra">
+			<a class="btn btn-primario" href="CrearPersona">Nueva persona</a>
+		</div>
 
-<table border="1">
-	<thead>
-		<tr>
-			<td>Id</td>
-			<td>Cédula</td>
-			<td>Nombre</td>
-			<td>Apellido</td>
-			<td>Acciones</td>
-		</tr>
-	</thead>
-	<tbody>
-		<c:forEach var="p" items="${personas}">
-			<tr>	
-				<td>${p.id}</td>
-				<td>${p.cedula}</td>
-				<td>${p.nombre}</td>
-				<td>${p.apellido}</td>
-				<td>
-					<a href="ActualizarPersona?id=${p.id}">Editar</a> | <a href="EliminarPersona?id=${p.id}">Eliminar</a>
-				</td>
-			</tr>
-		</c:forEach>
-	</tbody>
-	
-</table>
+		<table>
+			<thead>
+				<tr>
+					<th>Id</th>
+					<th>Cédula</th>
+					<th>Nombre</th>
+					<th>Apellido</th>
+					<th>Acciones</th>
+				</tr>
+			</thead>
+			<tbody>
+				<c:forEach var="p" items="${personas}">
+					<tr>
+						<td>${p.id}</td>
+						<td>${p.cedula}</td>
+						<td>${p.nombre}</td>
+						<td>${p.apellido}</td>
+						<td>
+							<a class="enlace-editar" href="ActualizarPersona?id=${p.id}">Editar</a>
+							<span class="separador">|</span>
+							<a class="enlace-eliminar" href="EliminarPersona?id=${p.id}">Eliminar</a>
+						</td>
+					</tr>
+				</c:forEach>
+			</tbody>
+		</table>
+	</main>
 </body>
 </html>
