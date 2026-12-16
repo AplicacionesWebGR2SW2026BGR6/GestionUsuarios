@@ -6,7 +6,7 @@ USE gestion_usuarios;
 
 CREATE TABLE IF NOT EXISTS persona (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    cedula VARCHAR(10) NOT NULL,
+    cedula VARCHAR(10) NOT NULL UNIQUE,
     nombre VARCHAR(100) NOT NULL,
     apellido VARCHAR(100) NOT NULL
 );
@@ -16,7 +16,7 @@ CREATE USER IF NOT EXISTS 'gestion_user'@'localhost' IDENTIFIED BY 'gestion123';
 GRANT ALL PRIVILEGES ON gestion_usuarios.* TO 'gestion_user'@'localhost';
 FLUSH PRIVILEGES;
 
-INSERT INTO persona (cedula, nombre, apellido) VALUES
+INSERT IGNORE INTO persona (cedula, nombre, apellido) VALUES
 ('1234567890', 'Juan', 'Perez'),
 ('0987654321', 'Maria', 'Gonzalez'),
 ('1122334455', 'Pedro', 'Ramirez'),

@@ -70,7 +70,7 @@ public class Persona implements Serializable{
 	
 	public static List<Persona> Listar(){
 		List<Persona> personas = new ArrayList<>();
-		String sql = "SELECT id, cedula, nombre, apellido FROM persona";
+		String sql = "SELECT id, cedula, nombre, apellido FROM persona ORDER BY id ASC";
 
 		try (Connection con = Conexion.getConexion();
 				PreparedStatement ps = con.prepareStatement(sql);
@@ -158,8 +158,8 @@ public class Persona implements Serializable{
 
 	public static boolean datosValidos(String cedula, String nombre, String apellido) {
 		return cedula != null && cedula.matches("\\d{10}")
-				&& nombre != null && !nombre.isEmpty() && nombre.length() <= 100
-				&& apellido != null && !apellido.isEmpty() && apellido.length() <= 100;
+				&& nombre != null && !nombre.isBlank() && nombre.length() <= 100
+				&& apellido != null && !apellido.isBlank() && apellido.length() <= 100;
 	}
 	
 }

@@ -10,7 +10,7 @@
         <artifactId>maven-compiler-plugin</artifactId>
         <version>3.13.0</version>
         <configuration>
-          <release>25</release>
+          <release>17</release>
         </configuration>
       </plugin>
       <plugin>
@@ -36,7 +36,8 @@
 	  <dependency>
 	   <groupId>jakarta.el</groupId>
 	   <artifactId>jakarta.el-api</artifactId>
-	   <version>6.0.0</version>
+	   <version>5.0.1</version>
+	   <scope>provided</scope>
 	  </dependency>
 	  <!-- https://mvnrepository.com/artifact/jakarta.servlet/jakarta.servlet-api -->
 	  <dependency>

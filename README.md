@@ -2,18 +2,18 @@
 
 Aplicación web en Java con persistencia en MySQL para gestionar registros de la tabla `persona` (Listar, Crear, Actualizar y Eliminar).
 
-<mark>Aunque HTML se encarga de no permitir entradas de datos inválidas (ej. Cédula de 8 dígitos), el controlador redirige a la lista de usuarios y cancela la acción si se produce una inserción errónea.</mark>
+> **Nota:** Aunque HTML impide entradas inválidas (ej. cédula de menos de 10 dígitos), el controlador valida nuevamente los datos y redirige a la lista sin aplicar cambios si recibe una petición errónea.
 
 ## Tecnologías
 
-- **Java:** 25
+- **Java:** 17 o superior
 - **Servidor:** Apache Tomcat v10.1 (Jakarta EE / JSTL 3.0)
 - **Gestión de dependencias:** Maven (vía Eclipse)
 - **Base de datos:** MySQL (compatible con MySQL Server 8.x y XAMPP/MariaDB)
 
 ## Requisitos previos
 
-1. Tener **JDK 25** y **Apache Tomcat v10.1** configurados en Eclipse.
+1. Tener **JDK 17 o superior** y **Apache Tomcat v10.1** configurados en Eclipse.
 2. Tener un servidor **MySQL** activo en el puerto `3306` (MySQL Server o XAMPP).
 
 ## Configuración inicial
@@ -29,7 +29,7 @@ Aplicación web en Java con persistencia en MySQL para gestionar registros de la
    - `File` → `Import...` → `Maven` → `Existing Maven Projects` → seleccionar la carpeta `GestionUsuarios`.
    - Clic derecho en el proyecto → `Maven` → `Update Project...` para descargar el driver `mysql-connector-j`.
 4. **Verificar conexión:**
-   - Ajustar puerto, usuario o contraseña en `src/main/java/clases/Conexion.java` si es necesario.
+   - Por defecto usa `localhost:3306`, base de datos `gestion_usuarios`, usuario `gestion_user` y contraseña `gestion123`. Ajustar en `src/main/java/clases/Conexion.java` si es necesario.
 5. **Ejecutar:**
    - Clic derecho en el proyecto → `Run As` → `Run on Server` (Apache Tomcat v10.1).
    - Abrir en el navegador: `http://localhost:8080/GestionUsuarios/`
