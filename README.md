@@ -2,7 +2,7 @@
 
 Aplicación web en Java con persistencia en MySQL para gestionar registros de la tabla `persona` (Listar, Crear, Actualizar y Eliminar).
 
-<mark>Aunque HTML se encarga de no permitir entradas de datos inválidas (ej. Cédula de 8 dígitos), el controlador redirigir a la lista de usuarios y cancela la acción si se produce una inserción errónea.</mark>
+<mark>Aunque HTML se encarga de no permitir entradas de datos inválidas (ej. Cédula de 8 dígitos), el controlador redirige a la lista de usuarios y cancela la acción si se produce una inserción errónea.</mark>
 
 ## Tecnologías
 
