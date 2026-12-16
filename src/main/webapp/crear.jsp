@@ -19,17 +19,17 @@
 
 				<div class="campo">
 					<label for="cedula">Cédula</label>
-					<input type="text" id="cedula" name="cedula" required>
+					<input type="text" id="cedula" name="cedula" maxlength="10" pattern="[0-9]{10}" inputmode="numeric" title="La cédula debe tener 10 dígitos numéricos" required>
 				</div>
 
 				<div class="campo">
 					<label for="nombre">Nombre</label>
-					<input type="text" id="nombre" name="nombre" required>
+					<input type="text" id="nombre" name="nombre" maxlength="100" required>
 				</div>
 
 				<div class="campo">
 					<label for="apellido">Apellido</label>
-					<input type="text" id="apellido" name="apellido" required>
+					<input type="text" id="apellido" name="apellido" maxlength="100" required>
 				</div>
 
 				<div class="acciones-form">

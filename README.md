@@ -2,6 +2,8 @@
 
 Aplicación web en Java con persistencia en MySQL para gestionar registros de la tabla `persona` (Listar, Crear, Actualizar y Eliminar).
 
+<mark>Aunque HTML se encarga de no permitir entradas de datos inválidas (ej. Cédula de 8 dígitos), el controlador redirigir a la lista de usuarios y cancela la acción si se produce una inserción errónea.</mark>
+
 ## Tecnologías
 
 - **Java:** 25
@@ -45,7 +47,9 @@ Aplicación web en Java con persistencia en MySQL para gestionar registros de la
 
 ## Organización del equipo
 
-- **Juan (`main`):** Base de datos, `Conexion.java`, configuración Maven/Git, coordinación de merges y pruebas finales.
-- **Eliana (`feat/persona-lectura-update`):** Métodos `Listar`, `getById` y `update` en `Persona.java`.
-- **Lenin (`feat/crear-eliminar`):** Servlet `CrearPersona.java` y métodos `crear` y `eliminar` en `Persona.java`.
-- **Bryan (`feat/vistas-y-servlets`):** Vista `crear.jsp`, actualización de `listar.jsp` / `actualizar.jsp` y validaciones en los servlets existentes.
+- **Juan Chugá (`main`):** Base de datos, `Conexion.java`, configuración Maven/Git, coordinación de merges y pruebas finales.
+- **Eliana Pinargote (`feat/persona-lectura-update`):** Métodos `Listar`, `getById` y `update` en `Persona.java`.
+- **Lenin Jeréz(`feat/crear-eliminar`):** Servlet `CrearPersona.java` y métodos `crear` y `eliminar` en `Persona.java`.
+- **Bryan Ayala (`feat/vistas-y-servlets`):** Vista `crear.jsp`, actualización de `listar.jsp` / `actualizar.jsp` y validaciones en los servlets existentes.
+
+Grupo 6 - GR2SW

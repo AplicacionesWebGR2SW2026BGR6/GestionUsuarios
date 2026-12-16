@@ -6,7 +6,7 @@ USE gestion_usuarios;
 
 CREATE TABLE IF NOT EXISTS persona (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    cedula VARCHAR(20) NOT NULL,
+    cedula VARCHAR(10) NOT NULL,
     nombre VARCHAR(100) NOT NULL,
     apellido VARCHAR(100) NOT NULL
 );
@@ -19,4 +19,11 @@ FLUSH PRIVILEGES;
 INSERT INTO persona (cedula, nombre, apellido) VALUES
 ('1234567890', 'Juan', 'Perez'),
 ('0987654321', 'Maria', 'Gonzalez'),
-('1122334455', 'Pedro', 'Ramirez');
+('1122334455', 'Pedro', 'Ramirez'),
+('1704123452', 'Ana', 'Torres'),
+('0915234785', 'Carlos', 'Mendoza'),
+('0106345820', 'Lucía', 'Andrade'),
+('1721984654', 'Diego', 'Salazar'),
+('1307652147', 'Gabriela', 'Vera'),
+('1809432170', 'Andrés', 'Castillo'),
+('0608123691', 'Sofía', 'Muñoz');

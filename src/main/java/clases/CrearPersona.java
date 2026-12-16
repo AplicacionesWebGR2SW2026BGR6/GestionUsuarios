@@ -28,16 +28,24 @@ public class CrearPersona extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
+    	// 1. Obtengo parámetros si me los envían
         request.setCharacterEncoding("UTF-8");
 
         String cedula = request.getParameter("cedula");
         String nombre = request.getParameter("nombre");
         String apellido = request.getParameter("apellido");
 
-        if (cedula == null || cedula.trim().isEmpty()
-                || nombre == null || nombre.trim().isEmpty()
-                || apellido == null || apellido.trim().isEmpty()) {
+        if (cedula == null || nombre == null || apellido == null) {
+            response.sendRedirect("listar");
+            return;
+        }
 
+        cedula = cedula.trim();
+        nombre = nombre.trim();
+        apellido = apellido.trim();
+
+     // 2. Hablo con el modelo para obtener los datos
+        if (!Persona.datosValidos(cedula, nombre, apellido)) {
             response.sendRedirect("listar");
             return;
         }
@@ -45,7 +53,8 @@ public class CrearPersona extends HttpServlet {
         Persona personaPorCrear = new Persona(cedula, nombre, apellido);
 
         Persona.crear(personaPorCrear);
-
+        
+     // 3. Envío los datos a la vista
         response.sendRedirect("listar");
     }
 }

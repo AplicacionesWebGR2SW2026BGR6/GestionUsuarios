@@ -68,8 +68,6 @@ public class Persona implements Serializable{
 	
 	//Operaciones CRUD sobre persona
 	
-	//Eliana
-	
 	public static List<Persona> Listar(){
 		List<Persona> personas = new ArrayList<>();
 		String sql = "SELECT id, cedula, nombre, apellido FROM persona";
@@ -156,6 +154,12 @@ public class Persona implements Serializable{
 	    } catch (SQLException e) {
 	        System.err.println("Error al eliminar persona: " + e.getMessage());
 	    }
+	}
+
+	public static boolean datosValidos(String cedula, String nombre, String apellido) {
+		return cedula != null && cedula.matches("\\d{10}")
+				&& nombre != null && !nombre.isEmpty() && nombre.length() <= 100
+				&& apellido != null && !apellido.isEmpty() && apellido.length() <= 100;
 	}
 	
 }

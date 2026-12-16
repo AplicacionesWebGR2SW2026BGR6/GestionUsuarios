@@ -31,10 +31,10 @@
 			<tbody>
 				<c:forEach var="p" items="${personas}">
 					<tr>
-						<td>${p.id}</td>
-						<td>${p.cedula}</td>
-						<td>${p.nombre}</td>
-						<td>${p.apellido}</td>
+						<td><c:out value="${p.id}"/></td>
+						<td><c:out value="${p.cedula}"/></td>
+						<td><c:out value="${p.nombre}"/></td>
+						<td><c:out value="${p.apellido}"/></td>
 						<td>
 							<a class="enlace-editar" href="ActualizarPersona?id=${p.id}">Editar</a>
 							<span class="separador">|</span>

@@ -54,10 +54,16 @@ public class ActualizarPersona extends HttpServlet {
 		String nombre = request.getParameter("nombre");
 		String apellido = request.getParameter("apellido");
 
-		if (idParam == null || idParam.trim().isEmpty()
-		        || cedula == null || cedula.trim().isEmpty()
-		        || nombre == null || nombre.trim().isEmpty()
-		        || apellido == null || apellido.trim().isEmpty()) {
+		if (idParam == null || cedula == null || nombre == null || apellido == null) {
+		    response.sendRedirect("listar");
+		    return;
+		}
+
+		cedula = cedula.trim();
+		nombre = nombre.trim();
+		apellido = apellido.trim();
+
+		if (!Persona.datosValidos(cedula, nombre, apellido)) {
 		    response.sendRedirect("listar");
 		    return;
 		}
@@ -71,7 +77,7 @@ public class ActualizarPersona extends HttpServlet {
 		}
 
 		// 2. Hablo con el modelo para actualizar
-		Persona personaPorActualizar = new Persona(id, cedula.trim(), nombre.trim(), apellido.trim());
+		Persona personaPorActualizar = new Persona(id, cedula, nombre, apellido);
 		Persona.update(personaPorActualizar);
 
 		// 3. Redirijo a la lista
